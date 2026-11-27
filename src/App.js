@@ -1,5 +1,6 @@
 import React from 'react'
-import Cart from './Cart'
+import Cart from './home/Cart'
+import Navbar from './Navbar';
 
 
 function App() {
@@ -54,6 +55,7 @@ function App() {
 
   return (
     <div>
+      <Navbar/>
       <Cart alldata={products} />
 
     </div>
