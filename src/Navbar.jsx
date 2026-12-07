@@ -1,7 +1,9 @@
 
 import React from 'react'
 import { NavLink } from 'react-router'
+import { useCart } from 'react-use-cart'
 function Navbar() {
+    const{totalItems}=useCart()
     return (
         <div>
 
@@ -19,10 +21,11 @@ function Navbar() {
                             <li className="nav-item">
                                 <NavLink className="nav-link" to="/products">Products</NavLink>
                             </li>
-
                             <li className="nav-item">
-                                <a className="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
+                                <NavLink className="nav-link active" to="/cart">cart <span className='text-danger'>({totalItems})</span></NavLink>
                             </li>
+
+
                         </ul>
                     </div>
                 </div>

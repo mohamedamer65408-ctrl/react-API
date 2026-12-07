@@ -1,6 +1,7 @@
 import React from 'react'
 import Cart from './home/Cart'
 import Navbar from './Navbar';
+import { CartProvider } from 'react-use-cart';
 
 
 function App() {
@@ -54,11 +55,11 @@ function App() {
   ];
 
   return (
-    <div>
+    <CartProvider>
       <Navbar/>
       <Cart alldata={products} />
 
-    </div>
+    </CartProvider>
   )
 }
 

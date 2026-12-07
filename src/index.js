@@ -5,6 +5,9 @@ import ReactDOM from 'react-dom/client';
 import { createBrowserRouter,RouterContextProvider, RouterProvider } from 'react-router';
 import App from './App';
 import Product from './products/Product';
+import Details from './products/Details';
+import { APIdata } from './APIdata';
+import Cartpage from './Cart/Cartpage';
 
 const link_page=createBrowserRouter(
 
@@ -16,13 +19,25 @@ const link_page=createBrowserRouter(
         {
             path:"products",
             element:<Product/>
+        },{
+            path:"details/:id",
+            element:<Details/>
+        },
+        {
+            path:"cart",
+            element:<Cartpage/>
         }
     ]
 )
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
 
-    <RouterProvider router={link_page} />
+
+    <APIdata>
+
+        <RouterProvider router={link_page} />
+    </APIdata>
+
  
   
 );
